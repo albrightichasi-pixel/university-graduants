@@ -896,17 +896,6 @@
 
     .network-tools input,
     .network-tools select,
-    .member-form input,
-    .member-form select,
-    .member-form textarea {
-      font: inherit;
-      border: 1px solid #dce3d9;
-      border-radius: 5px;
-      padding: 12px 14px;
-      background: #fff;
-      color: var(--ink)
-    }
-
     .network-tools input {
       flex: 1;
       min-width: 220px
@@ -1017,7 +1006,7 @@
       border: 0;
       border-radius: 8px;
       padding: 0;
-      width: min(540px, calc(100% - 28px));
+      width: min(700px, calc(100% - 28px));
       box-shadow: 0 24px 90px #10271d55
     }
 
@@ -1057,40 +1046,27 @@
       cursor: pointer
     }
 
-    .member-form {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 13px
-    }
-
-    .member-form label {
-      font-size: 11px;
-      font-weight: 700;
-      color: #44554b;
-      display: grid;
-      gap: 6px
-    }
-
-    .member-form .wide {
-      grid-column: 1/-1
-    }
-
-    .member-form .button {
-      cursor: pointer
-    }
-
-    .form-success {
-      background: #edf4df;
-      color: var(--green);
-      padding: 12px;
+    .signup-embed {
+      display: block;
+      width: 100%;
+      height: min(72vh, 780px);
+      min-height: 620px;
+      border: 0;
       border-radius: 5px;
-      font-size: 13px;
-      margin-top: 14px;
-      display: none
+      background: #fff
     }
 
-    .form-success.show {
-      display: block
+    .signup-fallback {
+      margin: 10px 0 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .signup-fallback a {
+      color: var(--green);
+      font-weight: 700;
+      text-decoration: underline
     }
 
     .toast {
@@ -1127,14 +1103,6 @@
       .directory-grid,
       .opportunity-grid {
         grid-template-columns: 1fr
-      }
-
-      .member-form {
-        grid-template-columns: 1fr
-      }
-
-      .member-form .wide {
-        grid-column: auto
       }
 
       .dialog-inner {
@@ -1369,23 +1337,13 @@
           <p>Share a few details to start your membership application.</p>
         </div><button class="dialog-close" type="button" aria-label="Close dialog">×</button>
       </div>
-      <form class="member-form" id="member-form"><label>Full name<input name="name" required autocomplete="name"
-            maxlength="80"></label><label>Email address<input name="email" type="email" required
-            autocomplete="email"></label><label>Profession<select name="field" required>
-            <option value="">Choose one</option>
-            <option>Technology</option>
-            <option>Education</option>
-            <option>Health</option>
-            <option>Business</option>
-            <option>Public service</option>
-            <option>Other</option>
-          </select></label><label>Current location<input name="location" required maxlength="80"
-            placeholder="Town or county"></label><label class="wide">What would you like to contribute?<textarea
-            name="interest" rows="3" maxlength="300"
-            placeholder="Mentorship, career sharing, community projects…"></textarea></label><button class="button wide"
-          type="submit">Save application</button></form>
-      <div class="form-success" id="form-success" role="status">Application saved in this browser demo. The network team
-        can follow up once a secure membership system is connected.</div>
+      <iframe class="signup-embed"
+        src="https://docs.google.com/forms/d/1V9NKZV9pVtahvnnHbkb72IwOA9KWxLNj1E_t8i9YJP8/viewform?embedded=true"
+        title="Teso Graduate Network membership application"
+        loading="lazy">Loading the membership form…</iframe>
+      <p class="signup-fallback">If the form does not load, <a
+          href="https://docs.google.com/forms/d/1V9NKZV9pVtahvnnHbkb72IwOA9KWxLNj1E_t8i9YJP8/viewform"
+          target="_blank" rel="noopener noreferrer">open the application form in a new tab</a>.</p>
     </div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1405,8 +1363,7 @@
     const directory = document.getElementById('directory-results');
     function renderMembers() { const query = document.getElementById('member-search').value.trim().toLowerCase(); const field = document.getElementById('member-field').value; const found = samples.filter(m => (!field || m.field === field) && (!query || [m.name, m.field, m.location, ...m.skills].join(' ').toLowerCase().includes(query))); directory.innerHTML = found.length ? found.map(m => '<article class="member-card"><div class="member-top"><div class="avatar" aria-hidden="true">' + m.name.split(' ').map(x => x[0]).slice(0, 2).join('') + '</div><div><h3>' + m.name + '</h3><small>' + m.field + ' · ' + m.location + '</small></div></div><p>Open to connecting with fellow graduates and sharing experience.</p>' + m.skills.map(s => '<span class="tag">' + s + '</span>').join('') + '</article>').join('') : '<div class="empty-state">No profiles match that search. Try another profession or skill.</div>' }
     document.getElementById('member-search').addEventListener('input', renderMembers); document.getElementById('member-field').addEventListener('change', renderMembers); renderMembers();
-    const dialog = document.getElementById('member-dialog'); document.querySelectorAll('[data-member-open]').forEach(b => b.addEventListener('click', () => { document.getElementById('form-success').classList.remove('show'); dialog.showModal() })); document.querySelector('.dialog-close').addEventListener('click', () => dialog.close()); dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close() });
-    document.getElementById('member-form').addEventListener('submit', e => { e.preventDefault(); const entry = Object.fromEntries(new FormData(e.currentTarget)); const saved = JSON.parse(localStorage.getItem('tesoApplications') || '[]'); saved.push({ ...entry, submittedAt: new Date().toISOString() }); localStorage.setItem('tesoApplications', JSON.stringify(saved)); e.currentTarget.reset(); document.getElementById('form-success').classList.add('show') });
+    const dialog = document.getElementById('member-dialog'); document.querySelectorAll('[data-member-open]').forEach(b => b.addEventListener('click', () => dialog.showModal())); document.querySelector('.dialog-close').addEventListener('click', () => dialog.close()); dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close() });
     const toast = document.getElementById('toast'); let toastTimer; document.querySelectorAll('.interest-button').forEach(button => button.addEventListener('click', () => { toast.textContent = 'Thanks for your interest in ' + button.dataset.interest + '. Join the network to get involved.'; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 3500) }));
   </script>
 </body>
