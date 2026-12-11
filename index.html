@@ -1124,7 +1124,7 @@
       <button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
       <nav class="links" aria-label="Main navigation"><a href="#about">About</a><a href="#directory">Members</a><a
           href="#opportunities">Opportunities</a><a href="#events">Events</a><a href="#contact">Contact</a><a
-          class="button" href="#join">Become a member <span>↗</span></a></nav>
+          class="button" href="join.html">Become a member <span>↗</span></a></nav>
     </div>
   </header>
   <main>
@@ -1135,7 +1135,7 @@
           <h1>Our roots.<br>Our future.<br><em>Our Teso.</em></h1>
           <p>Connecting graduates from Teso North to share knowledge, open doors, and create lasting change in the
             communities we call home.</p>
-          <div class="hero-actions"><a class="button light" href="#join">Join the network <span>↗</span></a><a
+          <div class="hero-actions"><a class="button light" href="join.html">Join the network <span>↗</span></a><a
               class="button" style="background:transparent;border:1px solid rgba(255,255,255,.4)" href="#about">Discover
               our story</a></div>
         </div>
@@ -1248,7 +1248,7 @@
       <div class="wrap">
         <div class="quote-mark">“</div>
         <blockquote>We go further when we make room for one another to succeed.<cite>The spirit of the Teso North
-            Graduates Network</cite></blockquote><a class="button light" href="#join">Be part of it ↗</a>
+            Graduates Network</cite></blockquote><a class="button light" href="join.html">Be part of it ↗</a>
       </div>
     </div>
     <section id="events">
@@ -1300,7 +1300,7 @@
             <h2>There’s a place for you in this.</h2>
             <p>Whether you’re starting out or established in your field, your story, skills, and ideas can help our
               network grow.</p>
-          </div><button class="button" data-member-open>Join the community <span>↗</span></button>
+          </div><a class="button" href="join.html">Join the community <span>↗</span></a>
         </div>
       </div>
     </section>
@@ -1316,7 +1316,7 @@
           <h4>Explore</h4><a href="#about">Our story</a><a href="#programs">Our work</a><a href="#events">Events</a>
         </div>
         <div class="footer-col">
-          <h4>Get involved</h4><a href="#join">Become a member</a><a href="#programs">Mentorship</a><a
+          <h4>Get involved</h4><a href="join.html">Become a member</a><a href="#programs">Mentorship</a><a
             href="#contact">Partner with us</a>
         </div>
         <div class="footer-col">
@@ -1329,22 +1329,6 @@
           community. Reaching forward.</span></div>
     </div>
   </footer>
-  <dialog class="dialog" id="member-dialog" aria-labelledby="member-dialog-title">
-    <div class="dialog-inner">
-      <div class="dialog-head">
-        <div>
-          <h2 id="member-dialog-title">Join the network</h2>
-          <p>Complete the form below to apply. Your response goes directly to the network membership sheet.</p>
-        </div><button class="dialog-close" type="button" aria-label="Close dialog">×</button>
-      </div>
-      <iframe class="signup-embed"
-        src="https://docs.google.com/forms/d/e/1FAIpQLSeeIjMCnWF3U1jnKzgbRykuyqg3KK-JPwiqQLLu-dmzQu7uKQ/viewform?embedded=true"
-        title="Teso Graduate Network membership application" loading="lazy">Loading the membership form…</iframe>
-      <p class="signup-fallback">If the form does not load, <a
-          href="https://docs.google.com/forms/d/e/1FAIpQLSeeIjMCnWF3U1jnKzgbRykuyqg3KK-JPwiqQLLu-dmzQu7uKQ/viewform"
-          target="_blank" rel="noopener noreferrer">open the application form in a new tab</a>.</p>
-    </div>
-  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
     const menuButton = document.querySelector('.menu');
@@ -1362,7 +1346,6 @@
     const directory = document.getElementById('directory-results');
     function renderMembers() { const query = document.getElementById('member-search').value.trim().toLowerCase(); const field = document.getElementById('member-field').value; const found = samples.filter(m => (!field || m.field === field) && (!query || [m.name, m.field, m.location, ...m.skills].join(' ').toLowerCase().includes(query))); directory.innerHTML = found.length ? found.map(m => '<article class="member-card"><div class="member-top"><div class="avatar" aria-hidden="true">' + m.name.split(' ').map(x => x[0]).slice(0, 2).join('') + '</div><div><h3>' + m.name + '</h3><small>' + m.field + ' · ' + m.location + '</small></div></div><p>Open to connecting with fellow graduates and sharing experience.</p>' + m.skills.map(s => '<span class="tag">' + s + '</span>').join('') + '</article>').join('') : '<div class="empty-state">No profiles match that search. Try another profession or skill.</div>' }
     document.getElementById('member-search').addEventListener('input', renderMembers); document.getElementById('member-field').addEventListener('change', renderMembers); renderMembers();
-    const dialog = document.getElementById('member-dialog'); document.querySelectorAll('[data-member-open]').forEach(b => b.addEventListener('click', () => dialog.showModal())); document.querySelector('.dialog-close').addEventListener('click', () => dialog.close()); dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close() });
     const toast = document.getElementById('toast'); let toastTimer; document.querySelectorAll('.interest-button').forEach(button => button.addEventListener('click', () => { toast.textContent = 'Thanks for your interest in ' + button.dataset.interest + '. Join the network to get involved.'; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 3500) }));
   </script>
 </body>
